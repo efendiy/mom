@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevgi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Marck+Script&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void: #0c0304;
+    --void-2: #170608;
+    --ember: #ff4d3d;
+    --ember-2: #ff8a3d;
+    --rose: #e9b9ae;
+    --cream: #f6e9dd;
+    --smoke: #3a1414;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--void);
+    color: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background: var(--ember); color: var(--void); }
+
+  /* ---------- HERO ---------- */
+  .inapp-banner{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background: linear-gradient(90deg, var(--ember), var(--ember-2));
+    color: var(--void);
+    font-size: 0.85rem;
+    font-weight:600;
+    text-align:center;
+    padding: 0.7rem 1rem;
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+  }
+  .inapp-banner.show{ transform: translateY(0); }
+
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem;
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(255,77,61,0.18), transparent 60%),
+      radial-gradient(ellipse at 50% 0%, rgba(255,138,61,0.08), transparent 55%),
+      var(--void);
+    overflow:hidden;
+  }
+
+  .flame-field{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+
+  .mini-heart{
+    position:absolute;
+    bottom:-5%;
+    font-size: 1.1rem;
+    color: var(--ember);
+    opacity:0;
+    filter: drop-shadow(0 0 6px rgba(255,90,50,0.9));
+    animation: rise-flicker linear infinite;
+  }
+
+  @keyframes rise-flicker{
+    0%{ transform: translateY(0) scale(0.6) rotate(-4deg); opacity:0; }
+    8%{ opacity:0.9; }
+    50%{ transform: translateY(-52vh) scale(1) rotate(4deg); opacity:0.7; }
+    85%{ opacity:0.35; }
+    100%{ transform: translateY(-100vh) scale(0.4) rotate(-6deg); opacity:0; }
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width: 640px;
+  }
+
+  .hero-eyebrow{
+    font-family:'Marck Script', cursive;
+    font-size: 1.4rem;
+    color: var(--rose);
+    opacity:0;
+    animation: fade-up 1.4s ease forwards 0.3s;
+  }
+
+  .hero-name{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size: clamp(3.2rem, 11vw, 6.5rem);
+    line-height:1;
+    letter-spacing: 0.01em;
+    background: linear-gradient(180deg, var(--cream) 30%, var(--ember-2) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 0.3rem 0 1.2rem;
+    opacity:0;
+    animation: fade-up 1.4s ease forwards 0.6s;
+  }
+
+  .big-heart-wrap{
+    opacity:0;
+    animation: fade-up 1.4s ease forwards 0.9s;
+    margin: 0 auto 1.6rem;
+    width: 92px;
+    height: 92px;
+  }
+
+  .big-heart{
+    filter: drop-shadow(0 0 18px rgba(255,90,50,0.65)) drop-shadow(0 0 40px rgba(255,138,61,0.35));
+    animation: heartbeat 2.6s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat{
+    0%, 100%{ transform: scale(1); }
+    12%{ transform: scale(1.08); }
+    24%{ transform: scale(0.98); }
+    36%{ transform: scale(1.05); }
+    48%{ transform: scale(1); }
+  }
+
+  .hero-line{
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    font-weight:300;
+    color: var(--rose);
+    line-height:1.7;
+    opacity:0;
+    animation: fade-up 1.4s ease forwards 1.2s;
+  }
+
+  .scroll-hint{
+    position:absolute;
+    bottom: 2.4rem;
+    left:50%;
+    transform: translateX(-50%);
+    font-size:0.78rem;
+    letter-spacing: 0.28em;
+    text-transform:uppercase;
+    color: var(--rose);
+    opacity:0;
+    animation: fade-up 1.2s ease forwards 1.8s, bob 2.2s ease-in-out infinite 2s;
+  }
+
+  @keyframes fade-up{
+    from{ opacity:0; transform: translateY(18px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  @keyframes bob{
+    0%,100%{ transform: translateX(-50%) translateY(0); }
+    50%{ transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ---------- LETTER ---------- */
+  .letter{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 6rem 1.8rem;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(255,77,61,0.06), transparent 45%),
+      var(--void-2);
+  }
+
+  .letter-card{
+    max-width: 620px;
+    text-align:center;
+  }
+
+  .eyebrow-label{
+    display:inline-block;
+    font-size:0.72rem;
+    letter-spacing: 0.32em;
+    text-transform:uppercase;
+    color: var(--ember-2);
+    margin-bottom: 1.6rem;
+    opacity:0;
+  }
+
+  .letter-text{
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 3.4vw, 2rem);
+    line-height:1.6;
+    color: var(--cream);
+    opacity:0;
+  }
+
+  .letter-sign{
+    margin-top: 2.4rem;
+    font-family:'Marck Script', cursive;
+    font-size: 1.6rem;
+    color: var(--rose);
+    opacity:0;
+  }
+
+  .reveal{ animation: fade-up 1s ease forwards; }
+
+  /* ---------- CONFESSION ---------- */
+  .confession{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 4rem 1.8rem;
+    background:
+      radial-gradient(ellipse at 50% 60%, rgba(255,77,61,0.16), transparent 60%),
+      var(--void);
+    overflow:hidden;
+  }
+
+  .confession-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size: clamp(2.1rem, 6vw, 3.4rem);
+    margin-bottom: 0.8rem;
+    color: var(--cream);
+  }
+
+  .confession-sub{
+    color: var(--rose);
+    font-weight:300;
+    max-width: 420px;
+    margin-bottom: 3rem;
+    line-height:1.6;
+  }
+
+  .love-button{
+    position:relative;
+    border:none;
+    cursor:pointer;
+    background: linear-gradient(135deg, var(--ember), var(--ember-2));
+    color: var(--void);
+    font-family:'Nunito', sans-serif;
+    font-weight:600;
+    font-size: 1.05rem;
+    padding: 1.15rem 2.6rem;
+    border-radius: 999px;
+    box-shadow: 0 0 0 rgba(255,77,61,0.5);
+    transition: transform 0.25s ease, box-shadow 0.4s ease;
+    animation: glow-pulse 2.4s ease-in-out infinite;
+  }
+
+  .love-button:hover{ transform: translateY(-2px) scale(1.03); }
+  .love-button:active{ transform: scale(0.97); }
+
+  @keyframes glow-pulse{
+    0%, 100%{ box-shadow: 0 0 18px rgba(255,90,50,0.35); }
+    50%{ box-shadow: 0 0 34px rgba(255,138,61,0.6); }
+  }
+
+  .love-button.armed{
+    background: linear-gradient(135deg, var(--ember-2), #ffc45c);
+    animation: glow-pulse 0.9s ease-in-out infinite;
+  }
+
+  .hint{
+    margin-top: 1.4rem;
+    min-height: 1.4rem;
+    font-size: 0.92rem;
+    color: var(--rose);
+    opacity:0.9;
+  }
+
+  .call-options{
+    display:flex;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+    opacity:0;
+    transform: translateY(10px);
+    pointer-events:none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    flex-wrap: wrap;
+    justify-content:center;
+  }
+
+  .call-options.show{
+    opacity:1;
+    transform: translateY(0);
+    pointer-events:auto;
+  }
+
+  .call-option{
+    text-decoration:none;
+    color: var(--cream);
+    background: rgba(246,233,221,0.08);
+    border: 1px solid rgba(246,233,221,0.25);
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight:600;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  }
+
+  .call-option:hover{
+    background: rgba(255,90,50,0.18);
+    border-color: var(--ember-2);
+    transform: translateY(-2px);
+  }
+
+  .burst-heart{
+    position:fixed;
+    pointer-events:none;
+    font-size: 1.4rem;
+    color: var(--ember-2);
+    z-index: 50;
+    animation: burst-fly 1.4s ease-out forwards;
+  }
+
+  @keyframes burst-fly{
+    0%{ transform: translate(0,0) scale(0.6); opacity:1; }
+    100%{ transform: translate(var(--dx), var(--dy)) scale(1.1); opacity:0; }
+  }
+
+  footer{
+    text-align:center;
+    padding: 2.4rem 1.5rem 3rem;
+    color: var(--smoke);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    background: var(--void);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="inapp-banner" id="inappBanner">⚠️ Zəngin işləməsi üçün: sağ üstdəki ⋮ menyusundan "Brauzerdə aç" seç</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="flame-field" id="flameField"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">anama bir söz üçün...</p>
+    <h1 class="hero-name">Anacan</h1>
+
+    <div class="big-heart-wrap">
+      <svg class="big-heart" viewBox="0 0 100 100" width="92" height="92">
+        <defs>
+          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffbf7a"/>
+            <stop offset="45%" stop-color="#ff4d3d"/>
+            <stop offset="100%" stop-color="#7a1010"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#heartGrad)" d="M50 88 C20 65 4 45 4 28 C4 12 17 2 32 2 C41 2 48 7 50 15 C52 7 59 2 68 2 C83 2 96 12 96 28 C96 45 80 65 50 88 Z"/>
+      </svg>
+    </div>
+
+    <p class="hero-line">Mən Nihat, sənə deyəcək bir sözüm var —<br>bu sayt elə sənin üçün hazırlandı.</p>
+  </div>
+  <div class="scroll-hint">aşağı sürüşdür ↓</div>
+</section>
+
+<!-- ================= LETTER ================= -->
+<section class="letter">
+  <div class="letter-card">
+    <span class="eyebrow-label" id="lbl1">sənə deyəcəklərim</span><br>
+    <p class="letter-text" id="txt1">Anacan, bəzən sənə nə qədər borclu olduğumu sözlə ifadə etmək çətin olur. Sən mənim ilk evim, ilk sevgim, ən böyük dayağım oldun. Hər çətin gündə arxamda dayandın, hər sevincimdə mənimlə sevindin. İndi böyümüşəm, amma sənə ehtiyacım heç vaxt bitməyəcək. Sənin əməyin, səbrin və sonsuz sevgin üçün təşəkkür edirəm. Bilirəm ki, çox demirəm, amma səni çox sevirəm və bunu hər gün hiss etməyini istəyirəm.</p>
+    <p class="letter-sign" id="sign1">— Nihatdan, ürəkdən</p>
+  </div>
+</section>
+
+<!-- ================= CONFESSION ================= -->
+<section class="confession">
+  <h2 class="confession-title">Səni çox sevirəm, anacan</h2>
+  <p class="confession-sub">İstəyirsənsə, düyməyə <strong>iki dəfə</strong> bas — səsini bir anda eşitmək istəyirəm.</p>
+
+  <button class="love-button" id="loveBtn">Bəli, sevirəm 💕</button>
+  <p class="hint" id="hint"></p>
+
+  <div class="call-options" id="callOptions">
+    <a class="call-option" id="callTel" href="#">📞 Adi zənglə</a>
+    <a class="call-option" id="callWA" href="#" target="_blank" rel="noopener">🟢 WhatsApp ilə</a>
+  </div>
+</section>
+
+<footer>hazırlanıb ♡ anacan üçün</footer>
+
+<script>
+  // ---- Detect in-app browsers (TikTok, Instagram, WhatsApp, Facebook) ----
+  const ua = navigator.userAgent || '';
+  const isInApp = /TikTok|Instagram|FBAN|FBAV|WhatsApp|Snapchat|Line\//i.test(ua);
+  if(isInApp){
+    document.getElementById('inappBanner').classList.add('show');
+  }
+
+  // ---- Floating flame hearts in hero ----
+  const field = document.getElementById('flameField');
+  const heartChars = ['♥','❤'];
+  const count = 22;
+  for(let i=0;i<count;i++){
+    const el = document.createElement('span');
+    el.className = 'mini-heart';
+    el.textContent = heartChars[Math.random() > 0.5 ? 0 : 1];
+    const left = Math.random()*100;
+    const size = 0.7 + Math.random()*1.3;
+    const duration = 5 + Math.random()*6;
+    const delay = Math.random()*6;
+    el.style.left = left + '%';
+    el.style.fontSize = size + 'rem';
+    el.style.animationDuration = duration + 's';
+    el.style.animationDelay = delay + 's';
+    field.appendChild(el);
+  }
+
+  // ---- Scroll reveal for letter section ----
+  const revealTargets = ['lbl1','txt1','sign1'];
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        revealTargets.forEach((id, idx)=>{
+          const node = document.getElementById(id);
+          setTimeout(()=> node.classList.add('reveal'), idx*300);
+        });
+        io.disconnect();
+      }
+    });
+  }, {threshold:0.4});
+  io.observe(document.querySelector('.letter'));
+
+  // ---- Double-tap confession button ----
+  // ⚠️ Nömrəni öz nömrənlə əvəz et:
+  const PHONE_NUMBER = "+994552725662";
+
+  const btn = document.getElementById('loveBtn');
+  const hint = document.getElementById('hint');
+  let armed = false;
+  let resetTimer = null;
+
+  function spawnBurst(){
+    for(let i=0;i<26;i++){
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      h.textContent = ['♥','❤','💗'][Math.floor(Math.random()*3)];
+      const rect = btn.getBoundingClientRect();
+      h.style.left = (rect.left + rect.width/2) + 'px';
+      h.style.top = (rect.top + rect.height/2) + 'px';
+      const angle = Math.random()*Math.PI*2;
+      const dist = 120 + Math.random()*180;
+      h.style.setProperty('--dx', Math.cos(angle)*dist + 'px');
+      h.style.setProperty('--dy', Math.sin(angle)*dist + 'px');
+      document.body.appendChild(h);
+      setTimeout(()=> h.remove(), 1450);
+    }
+  }
+
+  btn.addEventListener('click', ()=>{
+    if(!armed){
+      armed = true;
+      btn.classList.add('armed');
+      btn.textContent = "Əminsən? Bir də bas 💗";
+      hint.textContent = "Bir toxunuş qaldı...";
+      resetTimer = setTimeout(()=>{
+        armed = false;
+        btn.classList.remove('armed');
+        btn.textContent = "Bəli, sevirəm 💕";
+        hint.textContent = "";
+      }, 3000);
+    } else {
+      clearTimeout(resetTimer);
+      spawnBurst();
+      hint.textContent = "Bir toxunuşla mənə çat 👇";
+      btn.textContent = "Sevgi təsdiqləndi! ❤";
+      btn.style.display = "none";
+
+      const waNumber = PHONE_NUMBER.replace(/[^0-9]/g, '');
+      document.getElementById('callTel').href = "tel:" + PHONE_NUMBER;
+      document.getElementById('callWA').href = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent("Səni sevirəm, oğlum! ❤️");
+      document.getElementById('callOptions').classList.add('show');
+    }
+  });
+</script>
+
+</body>
+</html>
